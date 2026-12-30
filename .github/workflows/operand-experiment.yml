@@ -124,3 +124,12 @@ jobs:
           print('SUMMARY', json.dumps(counts), 'of', len(calc), flush=True)
           PY
           python3 experiment.py
+
+      - name: Rerun with fixture field names
+        run: |
+          sed -i "s/expected_numbers/numbers/; s/expected_sources/source/" experiment.py
+          python3 experiment.py
+
+
+
+
